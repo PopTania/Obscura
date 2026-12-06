@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Obscura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Pop Tania">
+    <meta name="keywords" content="photography, art, obscura">
+    <meta name="description"
+        content="Obscura: freelance photographer offering prints, candid portrait sessions and custom projects.">
+
+    <!--bootstrap links-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!--awesome icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        @font-face {
+            font-family: 'Aktura-Regular';
+            src: url('logo-font/Aktura-Regular.woff2') format('woff2'),
+                url('logo-font/Aktura-Regular.woff') format('woff'),
+                url('logo-font/Aktura-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-display: swap;
+            font-style: normal;
+        }
+
+        body {
+            background-color: #181611;
+            background-image: url(grainy_texture.png);
+            background-blend-mode: color-burn;
+        }
+
+        .navbar_color {
+            background-color: rgba(24, 22, 17, 0.90);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 10px;
+            left: 5%;
+            width: 90%;
+            border-radius: 30px;
+        }
+
+        /*this class is for customising the brand name*/
+        .brand_name {
+            color: #f6ebd3;
+            font-family: Aktura-Regular, serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        /*these two classes are for the items in the navbar to sit in the middle of the screen*/
+        .obscura_list {
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+            padding-right: 1.5rem;
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+        }
+
+        .obscura_link {
+            color: #f6ebd3;
+            font-family: Aktura-Regular, serif;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            text-decoration: none;
+        }
+
+        /*class to customise the hamburger button*/
+        .cheeseburger {
+            background-color: transparent;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f6ebd3' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 8px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .container_cover_photo {
+            position: relative;
+        }
+
+        .cover_title {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: clamp(2rem, 8vw, 8rem);
+            color: #f6ebd3;
+            font-family: Aktura-Regular, serif;
+            font-weight: 400;
+        }
+
+        /*about me section*/
+
+        .journal_container {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lace_journal {
+            padding-left: 2%;
+            padding-top: 10%;
+            width: 85%;
+        }
+
+        .about_me_h2 {
+            font-family: Aktura-Regular, serif;
+            position: absolute;
+            margin-right: 20%;
+            margin-left: 57%;
+            margin-top: 22%;
+            font-size: 5vw;
+        }
+
+
+        .about_me_text {
+            font-family: 'Times New Roman', Times, serif;
+            position: absolute;
+            margin-right: 16%;
+            margin-left: 58%;
+            margin-top: 32%;
+            font-size: 1.8vw;
+        }
+
+        .about_me_photo {
+            position: absolute;
+            margin-right: 40%;
+            margin-left: 18%;
+            margin-top: 22%;
+            height: 50%;
+
+        }
+
+        /*the testimonials section*/
+
+        .testimonials_section {
+            padding: 60px 20px 60px 20px;
+        }
+
+        .cards {
+            width: 100%;
+            max-width: 700px;
+            min-height: 15rem;
+            height: auto;
+            background-color: #f6ebd3;
+            box-shadow: 10px 10px #89817067;
+        }
+
+        .testimonials_h2 {
+            font-family: Aktura-Regular, serif;
+            color: #f6ebd3;
+            font-size: clamp(2.5rem, 12vw, 15rem);
+            text-align: center;
+            margin-bottom: 30px;
+
+        }
+
+        .card_h3 {
+            font-family: Aktura-Regular, serif;
+            font-size: clamp(1.9rem, 2.5vw, 2.5rem);
+            padding: 15px 10px;
+
+        }
+
+        .card_h4 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            font-weight: bold;
+            font-style: italic;
+            text-align: left;
+            padding-left: 20px;
+            padding-bottom: 10px;
+        }
+
+        .card_text {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            text-align: left;
+            padding: 0px 20px 20px 20px;
+            font-style: italic;
+        }
+
+
+        /* previous and next buttons */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 40px;
+            opacity: 1;
+            top: 0;
+            bottom: 0;
+        }
+
+
+        /* arrow appearance */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        .carousel-inner {
+            padding: 0 50px 20px 50px;
+        }
+
+        /*portfolio section*/
+        .portfolio_section {
+            padding: 60px 20px 60px 20px;
+        }
+
+
+
+        .portfolio_h2 {
+            font-family: Aktura-Regular, serif;
+            color: #f6ebd3;
+            text-align: center;
+            margin: auto;
+            font-size: clamp(3.5rem, 12vw, 15rem);
+            margin:0;
+            padding-bottom: 20px;
+        }
+
+        .portfolio_text {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            max-width: 600px;
+            width: 100%;
+            padding: 0px 20px;
+        }
+
+        .portfolio_description {
+            font-family: 'Times New Roman', Times, serif;
+            color: #f6ebd3;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            width: 100%;
+            text-align: left;
+        }
+
+        .portfolio_mobile_text {
+            width: 100%;
+            font-family: 'Times New Roman', Times, serif;
+            color: #f6ebd3;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            text-align: left;
+            padding: 10px 0px
+        }
+
+        .portfolio_track {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            padding: 0px 15px 40px 15px;
+        }
+
+        .photo_editing {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .photo_large {
+            width: 100%;
+        }
+
+        .photo_large .photo_editing {
+            aspect-ratio: 4/5;
+        }
+
+        .gallery_section {
+            columns: 200px 3;
+            column-gap: 20px;
+            padding-top: 60px;
+        }
+
+        .gallery_section a {
+            display: block;
+            break-inside: avoid;
+            margin-bottom: 12px;
+        }
+
+        .gallery_section img {
+            display: block;
+            width: 100%;
+            height: auto;
+            cursor: pointer;
+        }
+
+        .photo_lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .photo_lightbox:target {
+            display: flex;
+        }
+
+        .photo_lightbox img {
+            max-width: 95vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .close_photo {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f6ebd3;
+            font-size: 40px;
+            text-decoration: none;
+        }
+
+        /*services section*/
+
+        .services_section {
+            padding: 60px 30px 60px 30px;
+        }
+
+        .services_h2 {
+            font-family: Aktura-Regular, serif;
+            color: #f6ebd3;
+            text-align: center;
+            font-size: clamp(3.5rem, 12vw, 15rem);
+            margin-bottom: 30px;
+        }
+
+        .services_h3 {
+            font-family: Aktura-Regular, serif;
+            text-align: center;
+            padding: 20px;
+            font-size: clamp(2rem, 4vw, 4rem);
+        }
+
+        .services_cards {
+            width: 100%;
+            max-width: 700px;
+            min-height: 30rem;
+            height: auto;
+            background-color: #f6ebd3;
+            box-shadow: 10px 10px #89817067;
+            border-radius: 28px;
+        }
+
+        .services_cards .card-body {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .services_text {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #181611;
+            text-align: left;
+            padding: 20px;
+
+        }
+
+        .price_tag {
+            background-color: #181611;
+            border-radius: 20px;
+            width: 72%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-self: center;
+            box-shadow: 6px 6px 0 #898170a0;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price_text {
+            font-family: 'Times New Roman', Times, serif;
+            color: #f6ebd3;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        /*contact section*/
+
+        .contact {
+            padding: clamp(20px, 6vw, 80px);
+            background-color: #f6ebd3;
+
+        }
+
+        .contact_h2 {
+            font-family: Aktura-Regular, serif;
+            text-align: center;
+            color: #181611;
+            font-size: clamp(3.5rem, 10vw, 7.5rem);
+        }
+
+        .icon {
+            color: #181611;
+            padding: 10px;
+        }
+
+        .container_icons {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            width: min(350px, 100%);
+            height: 35px;
+            border-radius: 15px;
+            background-color: #18161147;
+        }
+
+        .contact_text {
+            color: #181611;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .copyright_container {
+            background-color: #181611;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .copyright {
+            color: #f6ebd3;
+            font-family: Aktura-Regular, serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+    </style>
+</head>
+
+<body>
+    <!--navbar section-->
+    <nav class="navbar navbar-expand-lg fixed-top navbar_color px-3">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon cheeseburger"></span>
+            </button>
+            <!--by using this i want to change the position of the brand name on mobile devices-->
+            <a class="navbar-brand brand_name ms-auto d-lg-none" href="#home">Obscura</a>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul
+                    class="navbar-nav flex-column flex-lg-row justify-content-lg-evenly align-items-lg-center w-100 obscura_list">
+                    <li class="nav-item"><a class="nav-link obscura_link" href="#home">home</a></li>
+                    <li class="nav-item"><a class="nav-link obscura_link" href="#about">about</a></li>
+                    <li class="nav-item"><a class="nav-link obscura_link" href="#testimonials">testimonials</a></li>
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="navbar-brand brand_name m-0" href="#home">Obscura</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link obscura_link" href="#portfolio">portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link obscura_link" href="#services">services</a></li>
+                    <li class="nav-item"><a class="nav-link  obscura_link" href="#contact">contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header id="home" class="container_cover_photo">
+        <img src="cover_photo.jpg" class="img-fluid d-block w-100"
+            alt="A warm tinted black and white photograph of a person holding a book">
+        <h1 class="cover_title">Digital Exhibition</h1>
+    </header>
+
+    <!--about me section-->
+    <section id="about">
+        <div class="journal_container">
+            <img src="journal_2.png" alt="An open journal on top of lace" class="lace_journal">
+            <h2 class="about_me_h2"> Who am I?</h2>
+            <p class="about_me_text">
+                Ever since I can remember, I've had the habit of losing myself in my surroundings, observing people,
+                buildings and
+                places. Even in my hometown, something always sparks my imagination and draws me in.
+                This is the underlying motive behind my passion for photography: the desire to offer people a glimpse of
+                how I see the world around me.
+            </p>
+            <img src="me.jpeg" class="about_me_photo" alt="Portrait of the photographer">
+        </div>
+    </section>
+
+
+    <!--testimonials section-->
+    <section id="testimonials" class="testimonials_section">
+        <div class=" container">
+            <h2 class="testimonials_h2">
+                Testimonials
+            </h2>
+
+            <!-- desktop screens carousel with 3 cards per slide -->
+            <div id="carouselDesktop" class="carousel slide carousel-fade d-none d-lg-block" data-bs-ride="carousel"
+                data-bs-interval="5000" aria-label="Testimonials">
+                <div class="carousel-inner">
+
+                    <!-- desktop slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row">
+
+                            <div class=" col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Elizabeth Grace</h3>
+                                        <h4 class="card_h4">Photographer</h4>
+                                        <p class="card_text">I loved working with Obscura. She is truly one of
+                                            the best
+                                            photographers I've ever encountered in my career.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Charlotte Rose</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">The prints that I purchased from Obscura are one of
+                                            the
+                                            most beloved objects I own. They make my day every time I see them in
+                                            the
+                                            house.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Chris Amber</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">There is no one as good at capturing candid poses
+                                            as
+                                            Obscura. She has a way of making you feel comfortable and unaware of
+                                            the
+                                            moment she actually takes the photo which is one thing I adore.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- desktop slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row">
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Eleanor Claire</h3>
+                                        <h4 class="card_h4">Photographer</h4>
+                                        <p class="card_text">There's something very particular about the way Obscura
+                                            sees the world. Her photographs capture details most people would walk right
+                                            past. I genuinely admire her eye for composition and atmosphere.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3"> Amelia Rose</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">I ordered a few prints for my living room, and they
+                                            completely changed the feel of the space. The colours are even more
+                                            beautiful in person, and I love having something so personal on my walls.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Oliver Thomas</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">What I appreciate most is that her work doesn't feel
+                                            interchangeable. Every photograph has its own atmosphere, and you can tell
+                                            there's a lot of thought behind even the simplest compositions.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- desktop slide 3-->
+                    <div class="carousel-item">
+                        <div class="row">
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Victoria Ellis</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">I commissioned Obscura to photograph a small family
+                                            gathering, and I'm so glad I did. She captured so many little interactions
+                                            that I would have otherwise forgotten. The photographs mean more to me than
+                                            I can put into words.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Sebastian Clarke</h3>
+                                        <h4 class="card_h4">Creative Director</h4>
+                                        <p class="card_text">Obscura has a distinct visual language. Her photographs are
+                                            thoughtful without feeling overly constructed, and she knows how to use
+                                            light and perspective to create something memorable.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 mb-3">
+                                <div class="card text-center h-100 cards">
+                                    <div class="card-body">
+                                        <h3 class="card_h3">Isabelle Morgan</h3>
+                                        <h4 class="card_h4">Client</h4>
+                                        <p class="card_text">I was looking for something a little different from the
+                                            usual wall art. Obscura's photographs have so much character that choosing
+                                            just one was nearly impossible. I ended up ordering three, and I haven't
+                                            regretted it for a second.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselDesktop"
+                    data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+
+                    <span class="visually-hidden">Previous</span>
+                </button>
+
+                <!-- next button -->
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselDesktop"
+                    data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+
+            <!-- mobile screen carousel with 1 card per slide-->
+            <div id="carouselMobile" class="carousel slide carousel-fade d-block d-lg-none" data-bs-ride="carousel"
+                data-bs-interval="5000" aria-label="Testimonials">
+
+                <div class="carousel-inner">
+
+                    <!-- mobile slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Elizabeth Grace</h3>
+                                <h4 class="card_h4">Photographer</h4>
+                                <p class="card_text">I loved working with Obscura. She is truly one of
+                                    the best
+                                    photographers I've ever encountered in my career.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 2-->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Charlotte Rose</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">The prints that I purchased from Obscura are one of
+                                    the
+                                    most beloved objects I own. They make my day every time I see them in
+                                    the
+                                    house.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 3 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Chris Amber</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">There is no one as good at capturing candid poses
+                                    as
+                                    Obscura. She has a way of making you feel comfortable and unaware of
+                                    the
+                                    moment she actually takes the photo which is one thing I adore.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 4 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Eleanor Claire</h3>
+                                <h4 class="card_h4">Photographer</h4>
+                                <p class="card_text">There's something very particular about the way Obscura
+                                    sees the world. Her photographs capture details most people would walk right
+                                    past. I genuinely admire her eye for composition and atmosphere.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 5 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3"> Amelia Rose</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">I ordered a few prints for my living room, and they
+                                    completely changed the feel of the space. The colours are even more
+                                    beautiful in person, and I love having something so personal on my walls.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 6 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Oliver Thomas</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">What I appreciate most is that her work doesn't feel
+                                    interchangeable. Every photograph has its own atmosphere, and you can tell
+                                    there's a lot of thought behind even the simplest compositions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 7 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Victoria Ellis</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">I commissioned Obscura to photograph a small family
+                                    gathering, and I'm so glad I did. She captured so many little interactions
+                                    that I would have otherwise forgotten. The photographs mean more to me than
+                                    I can put into words.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 8 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Sebastian Clarke</h3>
+                                <h4 class="card_h4">Creative Director</h4>
+                                <p class="card_text">Obscura has a distinct visual language. Her photographs are
+                                    thoughtful without feeling overly constructed, and she knows how to use
+                                    light and perspective to create something memorable.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- mobile slide 9 -->
+                    <div class="carousel-item">
+                        <div class="card text-center cards mx-auto">
+                            <div class="card-body">
+                                <h3 class="card_h3">Isabelle Morgan</h3>
+                                <h4 class="card_h4">Client</h4>
+                                <p class="card_text">I was looking for something a little different from the
+                                    usual wall art. Obscura's photographs have so much character that choosing
+                                    just one was nearly impossible. I ended up ordering three, and I haven't
+                                    regretted it for a second.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- previous button -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselMobile"
+                    data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+
+                    <span class="visually-hidden">Previous</span>
+                </button>
+
+                <!-- next button -->
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselMobile"
+                    data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!--portfolio section-->
+    <section id="portfolio" class="portfolio_section">
+        <div class="container-fluid">
+            <div class="row">
+
+                <!--introduction section-->
+                <div class="col-lg-6 d-none d-lg-flex justify-content-center portfolio_introduction">
+                    <div class="portfolio_text">
+                        <h2 class="portfolio_h2">Portfolio</h2>
+                        <p class="portfolio_description">
+                            I believe there is more to the world than what first meets the eye. If you choose to see
+                            everything around you in shades of grey, you might miss the colours, details and fleeting
+                            moments that make it worth looking at. Photography is my way of bringing those things into
+                            focus, of finding beauty in the ordinary, capturing a feeling, or giving a different
+                            perspective to something familiar.
+                        </p>
+                        <p class="portfolio_description">
+                            This portfolio is a collection of moments, places and details that have caught my attention
+                            along the way. Each photograph tells a small story, shaped by the way I see the world. I
+                            hope you find something here that makes you stop and look a little closer.
+                        </p>
+                    </div>
+                </div>
+
+                <!--introduction for mobile-->
+                <div class="col-12 d-flex justify-content-center d-lg-none">
+                    <div class="portfolio_text">
+                        <h2 class="portfolio_h2">Portfolio</h2>
+                        <p class="portfolio_mobile_text">
+                            I believe there is more to the world than what first meets the eye. If you choose to see
+                            everything around you in shades of grey, you might miss the colours, details and fleeting
+                            moments that make it worth looking at. Photography is my way of bringing those things into
+                            focus, of finding beauty in the ordinary, capturing a feeling, or giving a different
+                            perspective to something familiar.
+                        </p>
+                        <p class="portfolio_mobile_text">
+                            This portfolio is a collection of moments, places and details that have caught my attention
+                            along the way. Each photograph tells a small story, shaped by the way I see the world. I
+                            hope you find something here that makes you stop and look a little closer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- photo gallery section -->
+
+                <div class="col-12 col-lg-6">
+                    <div class="portfolio_track">
+
+                        <div class="photo_large">
+                            <a href="#photo1">
+                                <img class="photo_editing" src="photo_5.jpg" alt="A statue of a female goddess.">
+                            </a>
+                        </div>
+                        <div id="photo1" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_5.jpg" alt="A statue of a female goddess.">
+                        </div>
+
+                        <div class="photo_large">
+                            <a href="#photo2">
+                                <img class="photo_editing" src="photo_9.jpg" alt="An altar in a church.">
+                            </a>
+                        </div>
+                        <div id="photo2" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_9.jpg" alt="An altar in a church.">
+                        </div>
+
+                        <div class="photo_large">
+                            <a href="#photo3">
+                                <img class="photo_editing" src="photo_12.jpg"
+                                    alt="Oranges and bananas on a stand in front of a store.">
+                            </a>
+                        </div>
+                        <div id="photo3" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_12.jpg" alt="Oranges and bananas on a stand in front of a store.">
+                        </div>
+
+                        <div class="photo_large">
+                            <a href="#photo4">
+                                <img class="photo_editing" src="photo_4.jpg"
+                                    alt="Abstract photograph made with the use of window reflection.">
+                            </a>
+                        </div>
+                        <div id="photo4" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_4.jpg" alt="Abstract photograph made with the use of window reflection.">
+                        </div>
+
+                        <div class="photo_large">
+                            <a href="#photo5">
+                                <img class="photo_editing" src="photo_6.jpg"
+                                    alt="Art supplies displayed next to a canvas.">
+                            </a>
+                        </div>
+                        <div id="photo5" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_6.jpg" alt="Art supplies displayed next to a canvas.">
+                        </div>
+
+                        <div class="photo_large">
+                            <a href="#photo6">
+                                <img class="photo_editing" src="photo_11.jpg"
+                                    alt="A pink haired lady sitting on a stone bench.">
+                            </a>
+                        </div>
+                        <div id="photo6" class="photo_lightbox">
+                            <a href="#!" class="close_photo">&times;</a>
+                            <img src="photo_11.jpg" alt="A pink haired lady sitting on a stone bench.">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- second gallery: masonry layout -->
+            <div class="gallery_section px-3">
+
+                <a href="#photo7">
+                    <img src="photo_3.jpg" alt="A man gathering marine flora from the river.">
+                </a>
+
+                <a href="#photo8">
+                    <img src="photo_13.jpg" alt="A black and white photograph of an old house.">
+                </a>
+
+                <a href="#photo13">
+                    <img src="photo_22.jpg" alt="A dried flower in the garden.">
+                </a>
+
+                <a href="#photo41">
+                    <img src="photo_45.jpg" alt="The landscape looking down at Horseshoe Bend.">
+                </a>
+
+                <a href="#photo11">
+                    <img src="photo_2.jpg" alt="The front of a store with neon lights.">
+                </a>
+
+                <a href="#photo16">
+                    <img src="photo_18.jpg" alt="Two women sitting down on a bench next to the sea after the rain.">
+                </a>
+
+                <a href="#photo30">
+                    <img src="photo_34.jpg" alt="A body of water surrounded by trees and fog.">
+                </a>
+
+                <a href="#photo10">
+                    <img src="photo_10.jpg"
+                        alt="A girl sitting down and looking at her phone under a street sign in France.">
+                </a>
+
+                <a href="#photo37">
+                    <img src="photo_41.jpg" alt="A big organ in a Mormon church.">
+                </a>
+
+                <a href="#photo23">
+                    <img src="photo_27.jpg" alt="The ocean shore in Pacific Beach, Washington.">
+                </a>
+
+                <a href="#photo39">
+                    <img src="photo_43.jpg" alt="A squirrel standing at the edge of a rock, looking down.">
+                </a>
+
+                <a href="#photo18">
+                    <img src="photo_25.jpg" alt="A table at a local cafe in France.">
+                </a>
+
+                <a href="#photo31">
+                    <img src="photo_35.jpg" alt="A tall mountain peak covered in fog.">
+                </a>
+
+                <a href="#photo14">
+                    <img src="photo_1.jpg" alt="Stairs shaped like a labyrinth.">
+                </a>
+
+                <a href="#photo50">
+                    <img src="photo_54.jpg" alt="A seagull and its babies sitting at the ocean shore.">
+                </a>
+
+                <a href="#photo19">
+                    <img src="photo_24.jpg" alt="The top of a Cathedral.">
+                </a>
+
+                <a href="#photo12">
+                    <img src="photo_17.jpg" alt="A fisherman on a rock surrounded by water.">
+                </a>
+
+                <a href="#photo27">
+                    <img src="photo_31.jpg" alt="An empty parking lot at night with low light.">
+                </a>
+
+                <a href="#photo9">
+                    <img src="photo_7.jpg"
+                        alt="A landscape of the Italian seaside in which the sea meets the mountain.">
+                </a>
+
+                <a href="#photo53">
+                    <img src="photo_57.jpg" alt="A man reading an information post in an old building's courtyard.">
+                </a>
+
+                <a href="#photo24">
+                    <img src="photo_28.jpg" alt="A waterfall seen from up top.">
+                </a>
+
+                <a href="#photo44">
+                    <img src="photo_48.jpg" alt="The neon sign of the El Cortez Casino in Las Vegas.">
+                </a>
+
+                <a href="#photo29">
+                    <img src="photo_33.jpg" alt="A mountain landscape.">
+                </a>
+
+                <a href="#photo15">
+                    <img src="photo_14.jpg" alt="A bunch of people crossing the street.">
+                </a>
+
+                <a href="#photo42">
+                    <img src="photo_46.jpg" alt="The rocks at Horseshoe Bend.">
+                </a>
+
+                <a href="#photo22">
+                    <img src="photo_20.jpg" alt="A painting of Jesus in a Cathedral.">
+                </a>
+
+                <a href="#photo32">
+                    <img src="photo_36.jpg" alt="A mountain covered in fog which is standing next to a body of water.">
+                </a>
+
+                <a href="#photo17">
+                    <img src="photo_23.jpg" alt="Fruits and vegetables in boxes.">
+                </a>
+
+                <a href="#photo46">
+                    <img src="photo_50.jpg"
+                        alt="A man standing in the gazebo with his back to the camera, looking at the mountain landscape in the winter.">
+                </a>
+
+                <a href="#photo26">
+                    <img src="photo_30.jpg" alt="The neon sign from Twede's Cafe.">
+                </a>
+
+                <a href="#photo38">
+                    <img src="photo_42.jpg" alt="A landscape of rocks at Grand Canyon.">
+                </a>
+
+                <a href="#photo21">
+                    <img src="photo_26.jpg" alt="The altar in a Cathedral.">
+                </a>
+
+                <a href="#photo40">
+                    <img src="photo_44.jpg" alt="A man and a woman admiring the landscape at Grand Canyon.">
+                </a>
+
+                <a href="#photo28">
+                    <img src="photo_32.jpg" alt="Stairs that go up in an empty parking lot at night.">
+                </a>
+
+                <a href="#photo49">
+                    <img src="photo_53.jpg" alt="Seagulls flying around the ocean shore.">
+                </a>
+
+                <a href="#photo43">
+                    <img src="photo_47.jpg" alt="People camping next to the water at the bottom of Horseshoe Bend.">
+                </a>
+
+                <a href="#photo35">
+                    <img src="photo_39.jpg" alt="A sunset landscape in Yellowstone.">
+                </a>
+
+                <a href="#photo45">
+                    <img src="photo_49.jpg"
+                        alt="A tall gazebo on top of the hill completing a mountain landscape in the winter.">
+                </a>
+
+                <a href="#photo52">
+                    <img src="photo_56.jpg" alt="Two middle aged people admiring the water landscape.">
+                </a>
+
+                <a href="#photo47">
+                    <img src="photo_51.jpg" alt="Stairs in an abandoned lookout.">
+                </a>
+
+                <a href="#photo48">
+                    <img src="photo_52.jpg" alt="An old house surrounded by nature.">
+                </a>
+
+                <a href="#photo51">
+                    <img src="photo_55.jpg" alt="Seagulls sitting on the dock next to a body of water.">
+                </a>
+
+                <a href="#photo25">
+                    <img src="photo_29.jpg" alt="A hotel standing on top of a hill.">
+                </a>
+
+                <a href="#photo54">
+                    <img src="photo_58.jpg" alt="Two red ships on water.">
+                </a>
+
+                <a href="#photo36">
+                    <img src="photo_40.jpg" alt="Fog emerging through the trees.">
+                </a>
+
+                <a href="#photo20">
+                    <img src="photo_8.jpg"
+                        alt="A fisherman standing on a rock surrounded by water, raising his fishing rod.">
+                </a>
+
+                <a href="#photo33">
+                    <img src="photo_37.jpg" alt="A mountain covered in fog which is standing next to a body of water.">
+                </a>
+
+                <a href="#photo55">
+                    <img src="photo_59.jpg" alt="A couple looking at a shipwreck.">
+                </a>
+
+                <a href="#photo56">
+                    <img src="photo_60.jpg" alt="Two big rocks in the ocean.">
+                </a>
+
+                <a href="#photo34">
+                    <img src="photo_38.jpg" alt="An orange rock ground.">
+                </a>
+
+            </div>
+        </div>
+
+        <!-- second gallery lightboxes -->
+
+        <div id="photo7" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_3.jpg" alt="A man gathering marine flora from the river.">
+        </div>
+
+        <div id="photo8" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_13.jpg" alt="A black and white photograph of an old house.">
+        </div>
+
+        <div id="photo9" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_7.jpg" alt="A landscape of the Italian seaside in which the sea meets the mountain.">
+        </div>
+
+        <div id="photo10" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_10.jpg" alt="A girl sitting down and looking at her phone under a street sign in France.">
+        </div>
+
+        <div id="photo11" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_2.jpg" alt="The front of a store with neon lights.">
+        </div>
+
+        <div id="photo12" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_17.jpg" alt="A fisherman on a rock surrounded by water.">
+        </div>
+
+        <div id="photo13" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_22.jpg" alt="A dried flower in the garden.">
+        </div>
+
+        <div id="photo14" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_1.jpg" alt="Stairs shaped like a labyrinth.">
+        </div>
+
+        <div id="photo15" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_14.jpg" alt="A bunch of people crossing the street.">
+        </div>
+
+        <div id="photo16" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_18.jpg" alt="Two women sitting down on a bench next to the sea after the rain.">
+        </div>
+
+        <div id="photo17" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_23.jpg" alt="Fruits and vegetables in boxes.">
+        </div>
+
+        <div id="photo18" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_25.jpg" alt="A table at a local cafe in France.">
+        </div>
+
+        <div id="photo19" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_24.jpg" alt="The top of a Cathedral.">
+        </div>
+
+        <div id="photo20" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_8.jpg" alt="A fisherman standing on a rock surrounded by water, raising his fishing rod.">
+        </div>
+
+        <div id="photo21" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_26.jpg" alt="The altar in a Cathedral.">
+        </div>
+
+        <div id="photo22" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_20.jpg" alt="A painting of Jesus in a Cathedral.">
+        </div>
+
+        <div id="photo23" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_27.jpg" alt="The ocean shore in Pacific Beach, Washington.">
+        </div>
+
+        <div id="photo24" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_28.jpg" alt="A waterfall seen from up top.">
+        </div>
+
+        <div id="photo25" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_29.jpg" alt="A hotel standing on top of a hill.">
+        </div>
+
+        <div id="photo26" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_30.jpg" alt="The neon sign from Twede's Cafe.">
+        </div>
+
+        <div id="photo27" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_31.jpg" alt="An empty parking lot at night with low light.">
+        </div>
+
+        <div id="photo28" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_32.jpg" alt="Stairs that go up in an empty parking lot at night.">
+        </div>
+
+        <div id="photo29" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_33.jpg" alt="A mountain landscape.">
+        </div>
+
+        <div id="photo30" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_34.jpg" alt="A body of water surrounded by trees and fog.">
+        </div>
+
+        <div id="photo31" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_35.jpg" alt="A tall mountain peak covered in fog.">
+        </div>
+
+        <div id="photo32" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_36.jpg" alt="A mountain covered in fog which is standing next to a body of water.">
+        </div>
+
+        <div id="photo33" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_37.jpg" alt="A mountain covered in fog which is standing next to a body of water.">
+        </div>
+
+        <div id="photo34" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_38.jpg" alt="An orange rock ground.">
+        </div>
+
+        <div id="photo35" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_39.jpg" alt="A sunset landscape in Yellowstone.">
+        </div>
+
+        <div id="photo36" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_40.jpg" alt="Fog emerging through the trees.">
+        </div>
+
+        <div id="photo37" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_41.jpg" alt="A big organ in a mormon church.">
+        </div>
+
+        <div id="photo38" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_42.jpg" alt="A landscape of rocks at Grand Canyon.">
+        </div>
+
+        <div id="photo39" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_43.jpg" alt="A squirrel standing at the edge of a rock, looking down.">
+        </div>
+
+        <div id="photo40" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_44.jpg" alt="A man and a woman admiring the landscape at Grand Canyon.">
+        </div>
+
+        <div id="photo41" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_45.jpg" alt="The landscape looking down at Horseshoe Bend.">
+        </div>
+
+        <div id="photo42" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_46.jpg" alt="The rocks at Horseshoe Bend.">
+        </div>
+
+        <div id="photo43" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_47.jpg" alt="People camping next to the water at the bottom of Horseshoe Bend.">
+        </div>
+
+        <div id="photo44" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_48.jpg" alt="The neon sign of the El Cortez Casino in Las Vegas.">
+        </div>
+
+        <div id="photo45" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_49.jpg"
+                alt="A tall gazebo on top of the hill completing a mountain landscape in the winter.">
+        </div>
+
+        <div id="photo46" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_50.jpg"
+                alt="A man standing in the gazebo with his back to the camera, looking at the mountain landscape in the winter.">
+        </div>
+
+        <div id="photo47" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_51.jpg" alt="Stairs in an abandoned lookout.">
+        </div>
+
+        <div id="photo48" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_52.jpg" alt="An old house surrounded by nature.">
+        </div>
+
+        <div id="photo49" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_53.jpg" alt="Seagulls flying around the ocean shore.">
+        </div>
+
+        <div id="photo50" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_54.jpg" alt="A seagull and its babies sitting at the ocean shore.">
+        </div>
+
+        <div id="photo51" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_55.jpg" alt="Seagulls sitting on the dock next to a body of water.">
+        </div>
+
+        <div id="photo52" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_56.jpg" alt="Two middle aged people admiring the water landscape.">
+        </div>
+
+        <div id="photo53" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_57.jpg" alt="A man reading an information post in an old building's courtyard.">
+        </div>
+
+        <div id="photo54" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_58.jpg" alt="Two red ships on water.">
+        </div>
+
+        <div id="photo55" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_59.jpg" alt="A couple looking at a shipwreck.">
+        </div>
+
+        <div id="photo56" class="photo_lightbox">
+            <a href="#!" class="close_photo" aria-label="Close">&times;</a>
+            <img src="photo_60.jpg" alt="Two big rocks in the ocean.">
+        </div>
+    </section>
+
+
+    <!--services section-->
+    <section id="services" class="services_section">
+        <h2 class="services_h2">Services</h2>
+
+        <div class="container">
+            <div class="row gy-5">
+
+                <div class="col-12 col-xl-4 mb-4 d-flex justify-content-center">
+                    <div class="card services_cards">
+                        <div class="card-body">
+                            <h3 class="card_h3 services_h3">Prints</h3>
+                            <p class="services_text">
+                                If you cannot get enough of the digital version of the photos, prints are also
+                                available. Choose your favourite photograph, select the size and send me a
+                                message. Add
+                                a framed photograph to your gallery wall and enjoy having a little piece of the
+                                collection in your everyday space.
+                            </p>
+                            <div class="price_tag">
+                                <p class="price_text">Starting price: $10/photo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-4 mb-4 d-flex justify-content-center">
+                    <div class="card services_cards">
+                        <div class="card-body">
+                            <h3 class="card_h3 services_h3">Custom</h3>
+                            <p class="services_text">
+                                If you have a special event or a specific idea in mind and you like my style,
+                                feel free
+                                to write to me! Tell me a little about what you need, and we can discuss the
+                                details
+                                together. From there, we can put together a package designed specially for you.
+                            </p>
+                            <div class="price_tag">
+                                <p class="price_text">Price: custom</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-4 mb-4 d-flex justify-content-center">
+                    <div class="card services_cards">
+                        <div class="card-body">
+                            <h3 class="card_h3 services_h3">Portraits</h3>
+                            <p class="services_text">
+                                If usual portrait sessions make you feel uncomfortable, or you think you are not
+                                photogenic in front of a camera, try a candid portrait session. You won't have
+                                to worry
+                                about posing or looking perfect. Just be yourself, while I capture natural
+                                moments and
+                                expressions that feel true to you.
+                            </p>
+                            <div class="price_tag">
+                                <p class="price_text">Starting price: $100/session</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!--contact section-->
+    <footer>
+        <div id="contact" class="contact">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+
+                    <div class="col-12 col-md-6">
+                        <h2 class="contact_h2"> Contact</h2>
+                    </div>
+
+                    <div class="col-12 col-md-6 d-flex flex-column justify-content-center align-items-center">
+                        <p class="contact_text">
+                            Interested in working together? Get in touch to discuss a project,
+                            arrange a photography session or ask a question. For bookings and enquiries, feel free to
+                            contact me directly using the details below.
+                        </p>
+                        <p class="contact_text">
+                            Cluj-Napoca, Romania.
+                        </p>
+
+
+
+                        <!--icons-->
+                        <div class="container_icons">
+                            <a href="https://www.instagram.com/8bscura/" target="_blank" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram fa-xl icon"></i></a>
+                            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f fa-xl icon"></i></a>
+                            <a href="https://www.behance.net/" target="_blank" aria-label="Behance"><i
+                                    class="fa-brands fa-behance fa-xl icon"></i></a>
+                            <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i
+                                    class="fa-brands fa-x-twitter fa-xl icon"></i></a>
+                            <a href="mailto:your-email@example.com" aria-label="E-mail"><i
+                                    class="fa-regular fa-envelope fa-xl icon"></i></a>
+                            <a href="https://ro.pinterest.com/" target="_blank" aria-label="Pinterest"><i
+                                    class="fa-brands fa-pinterest-p fa-xl icon"></i></a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright_container w-100">
+            <p class="copyright">© 2026 Obscura Photography. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
